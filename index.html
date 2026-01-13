@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power Query MCQs & Ice Breakers</title>
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #2c5282;
+            --accent: #ed8936;
+            --success: #38a169;
+            --danger: #e53e3e;
+            --bg-light: #f8fafc;
+            --border: #e2e8f0;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            color: var(--primary);
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .header p {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid var(--accent);
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+        .card h2 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card h2::before {
+            content: '';
+            width: 8px;
+            height: 25px;
+            background: var(--accent);
+            border-radius: 4px;
+        }
+        .mcq-question {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 2px solid var(--border);
+        }
+        .mcq-question h3 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .option {
+            padding: 15px;
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            padding-left: 45px;
+        }
+        .option:hover {
+            border-color: var(--accent);
+            background: #fffaf0;
+        }
+        .option.selected {
+            border-color: var(--success);
+            background: #f0fff4;
+        }
+        .option.incorrect {
+            border-color: var(--danger);
+            background: #fff5f5;
+        }
+        .option::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            background: white;
+        }
+        .option.selected::before {
+            background: var(--success);
+            border-color: var(--success);
+        }
+        .option.incorrect::before {
+            background: var(--danger);
+            border-color: var(--danger);
+        }
+        .explanation {
+            margin-top: 20px;
+            padding: 15px;
+            background: #ebf8ff;
+            border-radius: 8px;
+            border-left: 4px solid #4299e1;
+            display: none;
+        }
+        .explanation.show {
+            display: block;
+        }
+        .explanation h4 {
+            color: #2b6cb0;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .explanation h4::before {
+            content: '💡';
+        }
+        .ice-breaker {
+            background: linear-gradient(135deg, #e6fffa, #b2f5ea);
+            border: 2px solid var(--success);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .ice-breaker h3 {
+            color: var(--success);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .ice-breaker h3::before {
+            content: '🎯';
+        }
+        .discussion-points {
+            background: #fffaf0;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid #ed8936;
+        }
+        .discussion-points h4 {
+            color: #d97706;
+            margin-bottom: 10px;
+        }
+        .discussion-points ul {
+            padding-left: 20px;
+        }
+        .discussion-points li {
+            margin-bottom: 8px;
+        }
+        .button {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .stats {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        .stats h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        .score {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--success);
+            margin: 10px 0;
+        }
+        .progress-bar {
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--success), #68d391);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        .timer {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            font-weight: bold;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .timer::before {
+            content: '⏱️';
+        }
+        @media (max-width: 768px) {
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            .header h1 {
+                font-size: 2rem;
+            }
+            .timer {
+                position: static;
+                margin: 0 auto 20px;
+                width: fit-content;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="timer" id="timer">00:00</div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>Power Query Auditor's Challenge</h1>
+            <p>Test your knowledge with these MCQs and ice breakers!</p>
+            <div class="stats">
+                <h3>Your Progress</h3>
+                <div class="score" id="score">0/20</div>
+                <div class="progress-bar">
+                    <div class="progress" id="progress"></div>
+                </div>
+                <button class="button" onclick="resetQuiz()">
+                    <span>🔄</span> Reset Quiz
+                </button>
+            </div>
+        </div>
+
+        <div class="card-grid">
+            
+            <!-- CARD 1: BASIC CONCEPTS -->
+            <div class="card">
+                <h2>🎯 Ice Breaker: Real-World Pain Points</h2>
+                <div class="ice-breaker">
+                    <h3>What's Your Biggest Data Headache?</h3>
+                    <p>Share one data cleaning task that wastes your audit time each month.</p>
+                    <div class="discussion-points">
+                        <h4>Discussion Starters:</h4>
+                        <ul>
+                            <li>How many hours do you spend monthly on data cleanup?</li>
+                            <li>What's the risk of manual data manipulation errors?</li>
+                            <li>Which stakeholders suffer from delayed reports?</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="mcq-question">
+                    <h3>1. What does ETL stand for in Power Query context?</h3>
+                    <div class="options">
+                        <div class="option" onclick="selectAnswer(this, 'A')" data-correct="B">
+                            A) Extract, Transfer, Load
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'B')" data-correct="B">
+                            B) Extract, Transform, Load
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'C')" data-correct="B">
+                            C) Export, Transform, Load
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'D')" data-correct="B">
+                            D) Extract, Translate, Load
+                        </div>
+                    </div>
+                    <div class="explanation">
+                        <h4>Why This Matters for Auditors:</h4>
+                        <p><strong>Extract:</strong> Getting data from source systems (GL, bank, payroll)<br>
+                        <strong>Transform:</strong> Cleaning, standardizing, enriching data for analysis<br>
+                        <strong>Load:</strong> Loading to Excel/Power BI for reporting<br>
+                        Understanding ETL helps auditors trace data lineage from source to report.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 2: DATA IMPORT -->
+            <div class="card">
+                <h2>📥 Data Import & Transformation</h2>
+                
+                <div class="mcq-question">
+                    <h3>2. You have 12 monthly GL Excel files. What's the MOST efficient way to combine them?</h3>
+                    <div class="options">
+                        <div class="option" onclick="selectAnswer(this, 'A')" data-correct="C">
+                            A) Open each file and copy-paste into master sheet
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'B')" data-correct="C">
+                            B) Use VBA macro to loop through files
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'C')" data-correct="C">
+                            C) Power Query "From Folder" feature
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'D')" data-correct="C">
+                            D) Manual consolidation with Excel formulas
+                        </div>
+                    </div>
+                    <div class="explanation">
+                        <h4>Audit Efficiency Impact:</h4>
+                        <p><strong>Power Query "From Folder":</strong> Automatically combines all files, adds filename as column for audit trail, handles schema changes gracefully.<br>
+                        <strong>Time Saving:</strong> 2 hours manual work → 30 seconds refresh.<br>
+                        <strong>Audit Trail:</strong> Each month's source file preserved, transformations documented in M code.</p>
+                    </div>
+                </div>
+
+                <div class="mcq-question">
+                    <h3>3. When importing General Ledger data, you notice date column has mixed formats (MM/DD/YYYY and DD/MM/YYYY). What should you do FIRST?</h3>
+                    <div class="options">
+                        <div class="option" onclick="selectAnswer(this, 'A')" data-correct="C">
+                            A) Manually fix each inconsistent date
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'C')" data-correct="C">
+                            B) Use Excel formulas to standardize
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'C')" data-correct="C">
+                            C) Power Query "Using Locale" in date parsing
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'D')" data-correct="C">
+                            D) Ask IT to fix source system
+                        </div>
+                    </div>
+                    <div class="explanation">
+                        <h4>Data Integrity Risk:</h4>
+                        <p><strong>Power Query Solution:</strong> Right-click date column → Change Type → Using Locale → Select correct locale (en-US for MM/DD/YYYY).<br>
+                        <strong>Audit Risk:</strong> Wrong date parsing leads to incorrect period analysis, cut-off errors, aging errors.<br>
+                        <strong>Control Weakness:</strong> Source system allowing multiple date formats indicates data entry control issues.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 3: DATA CLEANING -->
+            <div class="card">
+                <h2>🧹 Data Cleaning Challenges</h2>
+                
+                <div class="ice-breaker">
+                    <h3>Vendor Name Nightmares</h3>
+                    <p>"Microsoft Corp", "MSFT", "Microsoft Corporation", "MICROSOFT" - are these the same vendor?</p>
+                    <div class="discussion-points">
+                        <h4>Group Discussion:</h4>
+                        <ul>
+                            <li>How does inconsistent vendor naming affect duplicate payment testing?</li>
+                            <li>What fraud risks arise from poor vendor master data?</li>
+                            <li>Share your worst vendor naming horror story!</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mcq-question">
+                    <h3>4. You need to standardize department names ("Admin", "Administration", "ADMIN"). Best approach?</h3>
+                    <div class="options">
+                        <div class="option" onclick="selectAnswer(this, 'A')" data-correct="C">
+                            A) Manual find-and-replace in Excel
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'B')" data-correct="C">
+                            B) Create VLOOKUP mapping table
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'C')" data-correct="C">
+                            C) Power Query: Trim → Proper → Replace Values
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'D')" data-correct="C">
+                            D) Ask users to enter correctly next time
+                        </div>
+                    </div>
+                    <div class="explanation">
+                        <h4>Standardization Strategy:</h4>
+                        <p><strong>Power Query Steps:</strong><br>
+                        1. Trim: Remove extra spaces<br>
+                        2. Proper: "admin" → "Admin"<br>
+                        3. Replace Values: Map variations to standard<br>
+                        <strong>Audit Benefit:</strong> Consistent grouping for departmental analysis, accurate budget vs actual comparisons.<br>
+                        <strong>Control Objective:</strong> Data quality controls in source systems.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 4: MERGING DATA -->
+            <div class="card">
+                <h2>🔗 Merging & Combining Data</h2>
+                
+                <div class="mcq-question">
+                    <h3>5. You need to validate GL accounts against Chart of Accounts. Which join type identifies INVALID accounts?</h3>
+                    <div class="options">
+                        <div class="option" onclick="selectAnswer(this, 'A')" data-correct="D">
+                            A) Inner Join
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'B')" data-correct="D">
+                            B) Left Outer Join
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'C')" data-correct="D">
+                            C) Full Outer Join
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'D')" data-correct="D">
+                            D) Left Anti Join
+                        </div>
+                    </div>
+                    <div class="explanation">
+                        <h4>Join Types for Audit Testing:</h4>
+                        <p><strong>Left Anti Join:</strong> Returns rows from first table with NO match in second table.<br>
+                        <strong>Audit Application:</strong> Finds transactions posted to invalid/non-existent accounts.<br>
+                        <strong>Control Weakness:</strong> Lack of account validation during transaction entry.<br>
+                        <strong>Risk:</strong> Misclassification, potential fraud through fake accounts.</p>
+                    </div>
+                </div>
+
+                <div class="mcq-question">
+                    <h3>6. When merging Vendor master with GL, vendor names don't match exactly. What technique helps?</h3>
+                    <div class="options">
+                        <div class="option" onclick="selectAnswer(this, 'A')" data-correct="B">
+                            A) Manual matching of each transaction
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'B')" data-correct="B">
+                            B) Fuzzy Matching in Power Query
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'C')" data-correct="B">
+                            C) Ignore and mark all as "Unknown Vendor"
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'D')" data-correct="B">
+                            D) Create separate vendor for each variation
+                        </div>
+                    </div>
+                    <div class="explanation">
+                        <h4>Fuzzy Matching Parameters:</h4>
+                        <p><strong>Threshold:</strong> 0.80-0.85 (80-85% similarity)<br>
+                        <strong>Ignore Case:</strong> True<br>
+                        <strong>Ignore Punctuation:</strong> True<br>
+                        <strong>Audit Example:</strong> "MICROSOFT CORP" matches "Microsoft Corporation"<br>
+                        <strong>Risk:</strong> Too low threshold causes false matches, too high misses legitimate matches.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 5: ADVANCED TRANSFORMATIONS -->
+            <div class="card">
+                <h2>⚡ Advanced Power Query</h2>
+                
+                <div class="ice-breaker">
+                    <h3>The "Weekend Posting" Red Flag</h3>
+                    <p>Should transactions posted on Saturdays/Sundays always be investigated?</p>
+                    <div class="discussion-points">
+                        <h4>Debate Points:</h4>
+                        <ul>
+                            <li>Legitimate reasons for weekend postings?</li>
+                            <li>What control should prevent unauthorized weekend access?</li>
+                            <li>How would you investigate weekend high-value transactions?</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mcq-question">
+                    <h3>7. You need to flag transactions posted on weekends. Which M function identifies weekends?</h3>
+                    <div class="options">
+                        <div class="option" onclick="selectAnswer(this, 'A')" data-correct="C">
+                            A) Date.Day([posting_date])
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'B')" data-correct="C">
+                            B) Date.Month([posting_date])
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'C')" data-correct="C">
+                            C) Date.DayOfWeek([posting_date])
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'D')" data-correct="C">
+                            D) Date.WeekOfYear([posting_date])
+                        </div>
+                    </div>
+                    <div class="explanation">
+                        <h4>Weekend Detection Formula:</h4>
+                        <p><strong>M Code:</strong> Date.DayOfWeek([posting_date], Day.Monday) > 4<br>
+                        <strong>Explanation:</strong> Monday=0, Tuesday=1,..., Friday=4, Saturday=5, Sunday=6<br>
+                        <strong>Audit Application:</strong> Flag for review: weekend AND high-value AND cash payment<br>
+                        <strong>Control Test:</strong> Access logs should show authorized weekend access if legitimate.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 6: AUDIT APPLICATIONS -->
+            <div class="card">
+                <h2>🔍 Audit-Specific Applications</h2>
+                
+                <div class="mcq-question">
+                    <h3>8. For Benford's Law analysis, you need first digit of transaction amounts. Best approach?</h3>
+                    <div class="options">
+                        <div class="option" onclick="selectAnswer(this, 'A')" data-correct="B">
+                            A) Text.Start(Number.ToText([amount]), 1)
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'B')" data-correct="B">
+                            B) Number.IntegerDivide([amount], Number.Power(10, Number.RoundDown(Number.Log10([amount]))))
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'C')" data-correct="B">
+                            C) Manual extraction for each transaction
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'D')" data-correct="B">
+                            D) Use Excel LEFT function
+                        </div>
+                    </div>
+                    <div class="explanation">
+                        <h4>Benford's Law for Fraud Detection:</h4>
+                        <p><strong>Expected Distribution:</strong> 1=30.1%, 2=17.6%, 3=12.5%, 4=9.7%, 5=7.9%, 6=6.7%, 7=5.8%, 8=5.1%, 9=4.6%<br>
+                        <strong>Audit Red Flag:</strong> Deviation >5% from expected frequency<br>
+                        <strong>Common in:</strong> Fabricated expenses, round-number fraud, manual journal entries<br>
+                        <strong>Note:</strong> Only applies to naturally occurring numbers (not prices, IDs, dates)</p>
+                    </div>
+                </div>
+
+                <div class="mcq-question">
+                    <h3>9. You need to create risk score: 2 points if >200K, 1 point if cash, 1 point if weekend. M code?</h3>
+                    <div class="options">
+                        <div class="option" onclick="selectAnswer(this, 'A')" data-correct="C">
+                            A) [debit] > 200000 + [payment] = "Cash" + Date.DayOfWeek([date]) > 4
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'B')" data-correct="C">
+                            B) SUM([debit] > 200000, [payment] = "Cash", Date.DayOfWeek([date]) > 4)
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'C')" data-correct="C">
+                            C) (if [debit] > 200000 then 2 else 0) + (if [payment] = "Cash" then 1 else 0) + (if Date.DayOfWeek([date]) > 4 then 1 else 0)
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'D')" data-correct="C">
+                            D) RISKSCORE([debit], [payment], [date])
+                        </div>
+                    </div>
+                    <div class="explanation">
+                        <h4>Risk-Based Sampling Strategy:</h4>
+                        <p><strong>Scoring Logic:</strong> Higher scores = higher risk = prioritize for testing<br>
+                        <strong>Audit Efficiency:</strong> Test 50 high-risk items instead of random 100<br>
+                        <strong>Documentation:</strong> Document scoring methodology in audit program<br>
+                        <strong>Threshold:</strong> Score ≥3 requires 100% testing, 2= sample, ≤1= minimal testing</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 7: PERFORMANCE & BEST PRACTICES -->
+            <div class="card">
+                <h2>🚀 Performance & Best Practices</h2>
+                
+                <div class="ice-breaker">
+                    <h3>The "Refresh Failed" Disaster</h3>
+                    <p>Your Power Query refresh fails during audit committee presentation. What now?</p>
+                    <div class="discussion-points">
+                        <h4>Crisis Management:</h4>
+                        <ul>
+                            <li>Immediate response during presentation?</li>
+                            <li>Backup plan you should have prepared?</li>
+                            <li>How to prevent this in future audits?</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mcq-question">
+                    <h3>10. Your Power Query is slow (100K+ rows). Best optimization strategy?</h3>
+                    <div class="options">
+                        <div class="option" onclick="selectAnswer(this, 'A')" data-correct="C">
+                            A) Buy more powerful computer
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'B')" data-correct="C">
+                            B) Reduce row count by sampling
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'C')" data-correct="C">
+                            C) Filter early, remove columns early, combine steps
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'D')" data-correct="C">
+                            D) Switch to SQL database
+                        </div>
+                    </div>
+                    <div class="explanation">
+                        <h4>Performance Optimization Checklist:</h4>
+                        <p><strong>1. Filter Early:</strong> Move date/amount filters to step 3-4<br>
+                        <strong>2. Remove Columns:</strong> Keep only needed audit columns<br>
+                        <strong>3. Data Types:</strong> Set correct types early<br>
+                        <strong>4. Combine Steps:</strong> Multiple Replace Values → single step<br>
+                        <strong>Expected Improvement:</strong> 10-15 seconds → 2-3 seconds refresh</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 8: SCENARIO-BASED -->
+            <div class="card">
+                <h2>🎭 Real Audit Scenarios</h2>
+                
+                <div class="mcq-question">
+                    <h3>11. Client's AP clerk processed same invoice twice (same vendor, amount, 2 days apart). How detect with Power Query?</h3>
+                    <div class="options">
+                        <div class="option" onclick="selectAnswer(this, 'A')" data-correct="B">
+                            A) Filter for duplicate vendor names
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'B')" data-correct="B">
+                            B) Group by vendor, amount (±1%), date within 7 days
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'C')" data-correct="B">
+                            C) Look for sequential transaction IDs
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'D')" data-correct="B">
+                            D) Check for same payment method
+                        </div>
+                    </div>
+                    <div class="explanation">
+                        <h4>Duplicate Payment Detection Logic:</h4>
+                        <p><strong>Power Query Steps:</strong><br>
+                        1. Group by vendor (fuzzy match), amount range, week number<br>
+                        2. Count transactions in each group<br>
+                        3. Filter count > 1<br>
+                        4. Review for legitimate duplicates (installments, different invoices)<br>
+                        <strong>Control Failure:</strong> Lack of invoice matching, poor AP controls<br>
+                        <strong>Audit Test:</strong> Sample from flagged items, verify with invoices</p>
+                    </div>
+                </div>
+
+                <div class="mcq-question">
+                    <h3>12. You suspect round-number fraud (amounts like 10,000, 25,000). Detection query?</h3>
+                    <div class="options">
+                        <div class="option" onclick="selectAnswer(this, 'A')" data-correct="C">
+                            A) Filter amount > 10000
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'C')" data-correct="C">
+                            B) Filter where amount is even number
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'C')" data-correct="C">
+                            C) Filter where Number.Mod([amount], 1000) = 0
+                        </div>
+                        <div class="option" onclick="selectAnswer(this, 'D')" data-correct="C">
+                            D) Filter where amount has no decimals
+                        </div>
+                    </div>
+                    <div class="explanation">
+                        <h4>Round-Number Fraud Indicators:</h4>
+                        <p><strong>Formula:</strong> Number.Mod([amount], 1000) = 0<br>
+                        <strong>Psychology:</strong> Fraudsters use round numbers (estimates, fabricated)<br>
+                        <strong>Legitimate Examples:</strong> Contract payments, budget allocations<br>
+                        <strong>Investigation:</strong> Round numbers + missing supporting docs + weekend posting = HIGH RISK<br>
+                        <strong>Audit Procedure:</strong> Test 100% of round-number transactions > materiality</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="stats">
+            <h3>Quiz Complete!</h3>
+            <div class="score" id="finalScore">0/20</div>
+            <p id="performanceMessage">Take the quiz to see your performance!</p>
+            <div class="progress-bar">
+                <div class="progress" id="finalProgress"></div>
+            </div>
+            <button class="button" onclick="showAllExplanations()">
+                <span>📚</span> Show All Explanations
+            </button>
+            <button class="button" onclick="printQuiz()" style="margin-left: 10px;">
+                <span>🖨️</span> Print Quiz
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let score = 0;
+        let totalQuestions = 20;
+        let answeredQuestions = new Set();
+        let startTime = new Date();
+        let timerInterval;
+
+        // Initialize timer
+        function updateTimer() {
+            const now = new Date();
+            const diff = Math.floor((now - startTime) / 1000);
+            const minutes = Math.floor(diff / 60).toString().padStart(2, '0');
+            const seconds = (diff % 60).toString().padStart(2, '0');
+            document.getElementById('timer').textContent = `${minutes}:${seconds}`;
+        }
+
+        timerInterval = setInterval(updateTimer, 1000);
+
+        function selectAnswer(element, selectedOption) {
+            const questionDiv = element.closest('.mcq-question');
+            const options = questionDiv.querySelectorAll('.option');
+            const correctAnswer = element.getAttribute('data-correct');
+            const questionId = Array.from(questionDiv.parentNode.parentNode.querySelectorAll('.mcq-question')).indexOf(questionDiv) + 1;
+            
+            // Reset all options in this question
+            options.forEach(opt => {
+                opt.classList.remove('selected', 'incorrect');
+            });
+            
+            // Mark selected option
+            element.classList.add('selected');
+            
+            // Check if correct
+            if (selectedOption === correctAnswer) {
+                element.classList.add('selected');
+                if (!answeredQuestions.has(questionId)) {
+                    score++;
+                    answeredQuestions.add(questionId);
+                }
+            } else {
+                element.classList.add('incorrect');
+                // Show correct answer
+                options.forEach(opt => {
+                    if (opt.textContent.trim().startsWith(correctAnswer)) {
+                        opt.classList.add('selected');
+                    }
+                });
+            }
+            
+            // Show explanation
+            const explanation = questionDiv.querySelector('.explanation');
+            explanation.classList.add('show');
+            
+            // Update score
+            updateScore();
+        }
+
+        function updateScore() {
+            const percentage = Math.round((score / totalQuestions) * 100);
+            document.getElementById('score').textContent = `${score}/${totalQuestions}`;
+            document.getElementById('progress').style.width = `${percentage}%`;
+            document.getElementById('finalScore').textContent = `${score}/${totalQuestions}`;
+            document.getElementById('finalProgress').style.width = `${percentage}%`;
+            
+            // Performance message
+            const messages = [
+                "Keep practicing!",
+                "Good start!",
+                "Well done!",
+                "Excellent!",
+                "Power Query Master!"
+            ];
+            const messageIndex = Math.min(Math.floor(percentage / 20), 4);
+            document.getElementById('performanceMessage').textContent = messages[messageIndex];
+        }
+
+        function resetQuiz() {
+            score = 0;
+            answeredQuestions.clear();
+            startTime = new Date();
+            
+            // Reset all selections
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected', 'incorrect');
+            });
+            
+            // Hide all explanations
+            document.querySelectorAll('.explanation').forEach(exp => {
+                exp.classList.remove('show');
+            });
+            
+            updateScore();
+        }
+
+        function showAllExplanations() {
+            document.querySelectorAll('.explanation').forEach(exp => {
+                exp.classList.add('show');
+            });
+        }
+
+        function printQuiz() {
+            const printContent = document.querySelector('.container').innerHTML;
+            const originalContent = document.body.innerHTML;
+            
+            document.body.innerHTML = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Power Query Quiz - Print Version</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; padding: 20px; }
+                        .card { break-inside: avoid; margin-bottom: 20px; padding: 15px; border: 1px solid #ccc; }
+                        .mcq-question { margin-bottom: 15px; }
+                        .option.selected { background: #d4edda; }
+                        .explanation { display: block !important; }
+                        @media print {
+                            .button, .timer { display: none; }
+                        }
+                    </style>
+                </head>
+                <body>
+                    <h1>Power Query Auditor's Quiz - Answers Included</h1>
+                    ${printContent}
+                </body>
+                </html>
+            `;
+            
+            window.print();
+            document.body.innerHTML = originalContent;
+            location.reload();
+        }
+
+        // Initialize
+        updateScore();
+    </script>
+</body>
+</html>
